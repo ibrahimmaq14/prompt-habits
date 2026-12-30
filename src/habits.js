@@ -16,10 +16,10 @@ const VARIABLES = [
   ['text', /"[^"\n]+"|`[^`\n]+`|‘(?:[^’\n]|(?<=[\p{L}\p{M}\p{N}])’(?=[\p{L}\p{M}\p{N}]))+’(?![\p{L}\p{M}\p{N}_])|«[^»\n]+»|„[^“\n]+“|“[^”\n]+”|(?<![\p{L}\p{M}\p{N}_'])'(?:[^'\n]|(?<=[\p{L}\p{M}\p{N}])'(?=[\p{L}\p{M}\p{N}]))+'(?![\p{L}\p{M}\p{N}_'])/gu],
   // Match a drive or UNC path before the filename alone can become a placeholder.
   ['path', /(?<![\p{L}\p{N}_/\\])(?:[A-Za-z]:[\\/]|\\\\[\p{L}\p{N}_.-]+\\)[\p{L}\p{M}\p{N}_.@/\\-]+(?<![.@])/gu],
-  // Needs a leading slash, two slashes or a file extension, so that "and/or" stays text.
-  ['path', /(?<![\p{L}\p{N}/])(?:(?:~|\.{1,2})?\/(?:[\w.@-]+\/)*[\w.@-]*\w|(?:[\w.@-]+\/){2,}[\w.@-]*\w|(?:[\w.@-]+\/)?[\w-]+\.(?:[cm]?[jt]sx?|py|go|rs|java|kt|rb|php|cs|cpp|c|h|css|html|json|ya?ml|toml|md|sql|sh|vue|txt|csv|ipynb|swift|dart|scss|svelte|xml|svg|pdf|lua)\b)/gu],
+  // Needs a leading slash, two separators or a file extension, so that "and/or" stays text.
+  ['path', /(?<![\p{L}\p{N}/])(?:(?:~|\.{1,2})?\/(?:[\w.@-]+\/)*[\w.@-]*\w|(?:[\w.@-]+[\\/]){2,}[\w.@-]*\w|(?:[\w.@-]+[\\/])?[\w-]+\.(?:[cm]?[jt]sx?|py|go|rs|java|kt|rb|php|cs|cpp|c|h|css|html|json|ya?ml|toml|md|sql|sh|vue|txt|csv|ipynb|swift|dart|scss|svelte|xml|svg|pdf|lua)\b)/gu],
   // Dockerfile is conventionally named without an extension.
-  ['path', /(?<![\p{L}\p{N}_/\-])(?:[\w.@-]+\/)?Dockerfile(?![\p{L}\p{N}_-]|\.[\p{L}\p{N}])/gu],
+  ['path', /(?<![\p{L}\p{N}_/\-])(?:[\w.@-]+[\\/])?Dockerfile(?![\p{L}\p{N}_-]|\.[\p{L}\p{N}])/gu],
   // IPv4 addresses: four numbers 0-255. Versions such as 1.2.3 have three parts.
   ['ip', /(?<![\p{L}\p{N}])(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?![\p{L}\p{N}])/gu],
   // Match whole versions before numbers, but leave four-part addresses alone.
